@@ -1,14 +1,26 @@
-/*Link to color palette: https://colorhunt.co/palette/00105b6061b6c9b5e0fcf9ec*/
+/*Link to night color palette: https://colorhunt.co/palette/00105b6061b6c9b5e0fcf9ec*/
 /*#00105B - Dark Purple*/
 /*#6061B6 - Purple*/
 /*#C9B5E0 - Light Purple*/
 /*#FCF9EC - Cream*/
+/*Link to day color palette: https://colorhunt.co/palette/0061998acff8f4eb6cffd444*/
+/*#006199 - Deep Blue*/
+/*#8ACFF8 - Sky Blue*/
+/*#F4EB6C - Sun Yellow*/
+/*#FFD444 - Sun Orange*/
+
+
+
 :root {
     --dark-purple: #00105B;
     --blue-purple: #0c2598ff;
     --purple: #6061B6;
     --light-purple: #C9B5E0;
     --cream: #FCF9EC;
+    --deep-blue: #006199;
+    --sky-blue: #8ACFF8;
+    --sun-yellow: #F4EB6C;
+    --sun-orange: #FFD444;
 }
 
 html {
@@ -21,6 +33,7 @@ html {
 }
 
 body {
+    flex-direction: column;
     color: var(--cream);
     background-color: var(--dark-purple);
     font-family: robotoSerif;
@@ -39,6 +52,10 @@ img.radius {border-radius: 30px;}
     margin: 40px;
     align-content: center; justify-content: center;
 }
+
+.sneakyLink {text-decoration: none; color: var(--cream); transition: ease .1s; filter: drop-shadow(1px 1px 3px var(--cream));}
+
+.sneakyLink:hover {color: var(--light-purple); transition: ease .05s; filter: drop-shadow(1px 1px 3px var(--light-purple));}
 
 .textRow {display: flex; flex-direction: row; margin: 20px;}
 
@@ -113,7 +130,7 @@ img.radius {border-radius: 30px;}
 
     }
     100% {
-        outline: 2px rgba(252, 249, 236, 0) solid; outline-offset: 8px;
+        outline: 0px rgba(252, 249, 236, 0) solid; outline-offset: 8px;
     }
 }
 
@@ -131,19 +148,51 @@ img.radius {border-radius: 30px;}
 
 .backgroundContainer {width: 100%; height: auto; display: flex; flex-direction: row;}
 
-.moonBackground {
-    background-image: url("images/moonLoop.svg");
-    background-color: var(--dark-purple); background-size: 10%;
-    width: 100%; height: 70%;
+.animatedBackground {
     position: absolute;
     animation: background 180s linear infinite;
 }
 
+.animatedBackground.moonBackground {
+    background-image: url("images/moonLoop.svg");
+    background-color: var(--dark-purple); background-size: 10%;
+    width: 100%; height: 70%;
+    animation: background 180s linear infinite;
+
+}
+
+.animatedBackground.sunBackground {
+    background-image: url("images/sunLoop.svg");
+    background-color: var(--sun-orange); background-size: 10%;
+    width: 100%; height: 70%;
+    animation: background 60s reverse linear infinite;
+}
+
+.animatedBackground.drop {
+        box-shadow: inset 0 1.5rem 2rem 0.25rem rgb(0 0 0 / 40%);
+}
+
 .backgroundGradientBorder {
-    background: radial-gradient(circle, transparent 55%, var(--dark-purple));
     position: absolute;
     width: 100%; height: 70%;
 }
+
+.backgroundGradientBorder.night {background: radial-gradient(circle, transparent 55%, var(--dark-purple));}
+
+.backgroundGradientBorder.day {background: radial-gradient(circle, transparent 55%, var(--sun-orange));}
+
+.clip {
+    bottom: 0;
+    min-height: 240px;
+    width: 100%;
+
+    clip-path: polygon(
+            0% 5%, 5% 0%, 10% 5%, 15% 0%, 20% 5%, 25% 0%, 30% 5%, 35% 0%, 40% 5%, 45% 0%, 50% 5%,
+            55% 0%, 60% 5%, 65% 0%, 70% 5%, 75% 0%, 80% 5%, 85% 0%, 90% 5%, 95% 0%, 100% 5%,
+            100% 500%, 0% 500%
+    );
+}
+
 
 /*#endregion*/
 
@@ -156,7 +205,7 @@ img.radius {border-radius: 30px;}
 }
 
 .textBox.blur {
-    backdrop-filter: blur(5px) saturate(105%);
+    backdrop-filter: blur(4px) saturate(105%);
     background-color: rgba(255, 255, 255, .01);
     box-shadow: 0 8px 32px rgba(31, 38, 135, 0.1),
     inset 0 4px 20px rgba(255, 255, 255, 0.15);
@@ -259,16 +308,21 @@ img.radius {border-radius: 30px;}
 
 /*#endregion*/
 
-#nameLogo {
-    width: 600px; height: auto;
-    filter: drop-shadow(1px 1px 5px white);
-    margin-right: 100px;
+#nameLogo {width: 600px; height: auto; filter: drop-shadow(1px 1px 5px var(--cream)); margin-right: 100px;}
+
+#jadaFace {
+    width: 300px; height: auto;
+    filter: drop-shadow(1px 5px 7px var(--blue-purple));
+    position: relative;
 }
 
-#jadaFace {width: 500px; height: auto;}
-
-#logoBox {width: 610px; margin-top: 20px;}
+#logoBox {width: 605px; margin-top: 20px;}
 
 #titles {margin-left: 200px; width: 520px;}
+
+#aboutMe {
+    margin-left: 100px;
+    margin-top: 25px;
+}
 
 #name {display: flex; justify-self: center;}
